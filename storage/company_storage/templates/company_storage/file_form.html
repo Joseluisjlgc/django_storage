@@ -1,0 +1,15 @@
+{% extends 'company_storage/main.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<form action="" method="POSTS">
+
+    {% csrf_token %}
+    {{form}}
+
+    <input type="submit" name="Actualizar">
+</form>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'company_storage/main.html' %}
+
+{% block content %}
+
+    {% include 'company_storage/navbar.html' %}
+
+    <br>
+
+    <div class="col-md">
+        <h5>Archivos</h5>
+        <hr>
+        <div class="card card-body">
+            <div class="col-md-2">
+                <a class="btn btn-primary  btn-sm btn-block" href="">Subir archivo</a>
+            </div>
+            <table class="table table-sm">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Tamaño</th>
+                    <th>Mime</th>
+                    <th>Hash opcional</th>
+                    <th>Empresa</th>
+                    <th>Entidad</th>
+                    <th>Creador</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+                {% for i in files %}
+                    <tr>
+                        <td>{{i.name}}</td>
+                        <td>{{i.type}}</td>
+                        <td>{{i.size}}</td>
+                        <td>{{i.mime_type}}</td>
+                        <td>{{i.hash}}</td>
+                        <td>{{i.user_id.company_id}}</td>
+                        <td>{{i.user_id.entity_id}}</td>
+                        <td>{{i.user_id}}</td>
+                        <td>{{i.state}}</td>
+                        <td><a class="btn btn sm btn-info" href="{% url 'updateFile' 3 %}">Actualizar</a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+{% endblock %}
